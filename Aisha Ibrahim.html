@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aisha Ibrahim | Computers & Information Student</title>
+<meta name="claude:search" content="Personal portfolio of Aisha Ibrahim, a second-year Computers and Information student at Mansoura University interested in web development and cybersecurity. Sections: about, categorized skills, the NeuPlay project that won second place in an OOP competition, achievements, education, and contact. Light and dark theme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f8fc; --surface:#ffffff; --text:#1c2733; --muted:#5b6b7b;
+  --accent:#2563eb; --accent-2:#0ea5a4; --border:#dbe3ee;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1722; --surface:#172231; --text:#e6edf5; --muted:#9db0c3;
+    --accent:#60a5fa; --accent-2:#2dd4bf; --border:#26354a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1722; --surface:#172231; --text:#e6edf5; --muted:#9db0c3;
+  --accent:#60a5fa; --accent-2:#2dd4bf; --border:#26354a; color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.container{max-width:1000px;margin:0 auto;padding:0 20px}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--border)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:700;font-size:1.2rem;color:var(--accent)}
+nav ul{display:flex;gap:22px;list-style:none;align-items:center}
+nav ul a{font-size:.95rem;color:var(--muted);transition:color .2s}
+nav ul a:hover{color:var(--accent)}
+#theme{background:none;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit;font-size:.85rem}
+
+section{padding:80px 0}
+h2{font-size:1.8rem;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:36px}
+
+#home{padding:90px 0 70px}
+.hero{display:flex;align-items:center;gap:50px;flex-wrap:wrap}
+.hero-text{flex:1 1 320px}
+.hero h1{font-size:2.7rem;line-height:1.2;margin-bottom:10px;color:var(--accent)}
+.role{font-size:1.3rem;color:var(--muted);min-height:2em}
+.role b{color:var(--accent-2);font-weight:600}
+.cursor{border-right:2px solid var(--accent-2);margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{border-color:transparent}}
+.hero p.intro{margin:16px 0 26px;max-width:500px;color:var(--muted)}
+.btn{display:inline-block;padding:11px 26px;border-radius:8px;font-weight:500;border:2px solid var(--accent);cursor:pointer;font-family:inherit;font-size:1rem;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.fill{background:var(--accent);color:#fff}
+.btn.line{color:var(--accent);margin-left:10px;background:transparent}
+.avatar{width:230px;height:230px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:4px solid var(--accent);background:#fff;display:block;margin:0 auto}
+
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+.about p{margin-bottom:14px;color:var(--muted)}
+.facts{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px;list-style:none}
+.facts li{padding:8px 0;border-bottom:1px solid var(--border);font-size:.95rem}
+.facts li:last-child{border:none}
+.facts span{color:var(--muted);display:inline-block;width:100px}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px}
+.card h3{font-size:1.05rem;margin-bottom:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips span{font-size:.85rem;padding:3px 14px;border-radius:20px;background:var(--bg);border:1px solid var(--border);color:var(--accent)}
+.note{margin-top:22px;color:var(--muted);font-size:.9rem}
+
+.project{display:flex;flex-direction:column;gap:6px}
+.project .head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.project h3{font-size:1.3rem}
+.medal{font-size:.82rem;padding:3px 14px;border-radius:20px;background:var(--accent-2);color:#fff;font-weight:500}
+.project p{color:var(--muted)}
+.project a{color:var(--accent);font-weight:500;margin-top:8px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card ul{list-style:none}
+.card li{padding:6px 0;color:var(--muted)}
+
+form{display:grid;gap:14px;max-width:560px}
+input,textarea{width:100%;padding:12px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit}
+textarea{min-height:130px;resize:vertical}
+#msg{color:var(--accent-2);font-size:.9rem;min-height:1.4em}
+.links{margin-top:26px;display:flex;gap:18px;flex-wrap:wrap}
+.links a{color:var(--accent)}
+.links a:hover{text-decoration:underline}
+
+footer{text-align:center;padding:24px 20px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--border)}
+
+@media(max-width:720px){
+  nav ul{gap:12px}
+  nav ul li.hide{display:none}
+  .about,.two{grid-template-columns:1fr}
+  .hero h1{font-size:2.1rem}
+  .avatar{width:170px;height:170px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#home" class="logo">Aisha.</a>
+      <ul>
+        <li class="hide"><a href="#about">About</a></li>
+        <li class="hide"><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Project</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button id="theme" type="button" aria-label="Switch light or dark theme">Theme</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="home">
+  <div class="container hero">
+    <div class="hero-text">
+      <p>Hello, I'm</p>
+      <h1>Aisha Ibrahim</h1>
+      <div class="role">I am a <b id="typed"></b><span class="cursor"></span></div>
+      <p class="intro">Second-year Computers and Information student at Mansoura University, interested in web development and cybersecurity.</p>
+      <a href="#projects" class="btn fill">View my project</a>
+      <a href="#contact" class="btn line">Contact me</a>
+    </div>
+    <img class="avatar" alt="Portrait of Aisha Ibrahim" src="data:image/jpeg;base64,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"}">
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <h2>About me</h2>
+    <p class="sub">A short introduction</p>
+    <div class="about">
+      <div>
+        <p>I'm a second-year Computer and Information student at Mansoura University.</p>
+        <p>I'm currently developing my programming and software development skills through academic studies and practical projects. I'm particularly interested in cybersecurity and web development, and I enjoy exploring new technologies and improving my technical knowledge through hands-on experience.</p>
+      </div>
+      <ul class="facts">
+        <li><span>Name</span> Aisha Ibrahim</li>
+        <li><span>University</span> Mansoura University</li>
+        <li><span>Faculty</span> Computers and Information</li>
+        <li><span>Level</span> Second year</li>
+        <li><span>Interests</span> Cybersecurity, Web</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <h2>Skills</h2>
+    <p class="sub">What I have learned so far</p>
+    <div class="skills">
+      <div class="card"><h3>Programming</h3><div class="chips"><span>C#</span><span>C++ (Basic)</span></div></div>
+      <div class="card"><h3>Web Development</h3><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div>
+      <div class="card"><h3>Concepts</h3><div class="chips"><span>OOP</span><span>Logic Design</span></div></div>
+      <div class="card"><h3>Technical Knowledge</h3><div class="chips"><span>Linux Basics</span><span>Networking Fundamentals</span></div></div>
+      <div class="card"><h3>Learning &amp; Interests</h3><div class="chips"><span>Cybersecurity</span><span>Web Development</span><span>Flutter</span></div></div>
+    </div>
+    <p class="note">Cybersecurity and Flutter are areas I'm currently exploring and learning.</p>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <h2>Project</h2>
+    <p class="sub">What I built with my team</p>
+    <article class="card project">
+      <div class="head">
+        <h3>NeuPlay</h3>
+        <span class="medal">2nd Place – OOP Competition</span>
+      </div>
+      <div class="chips" style="margin:8px 0"><span>C#</span><span>Windows Forms</span><span>OOP</span></div>
+      <p>An educational application that supports students with learning difficulties. It gives an initial assessment of reading, writing, and math difficulties, with an interactive interface.</p>
+      <a href="https://github.com/aishabdulhamied" target="_blank" rel="noopener">See my GitHub</a>
+    </article>
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="container">
+    <h2>Achievements &amp; Education</h2>
+    <p class="sub">My academic path</p>
+    <div class="two">
+      <div class="card">
+        <h3>Achievements</h3>
+        <ul><li>2nd Place in the 2025/2026 OOP Competition with Team NeuPlay.</li></ul>
+      </div>
+      <div class="card">
+        <h3>Education</h3>
+        <ul>
+          <li>Faculty of Computers and Information, Mansoura University.</li>
+          <li>Second-year student.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <h2>Contact me</h2>
+    <p class="sub">Have a question or want to work together? Send me a message.</p>
+    <form id="form">
+      <input type="text" id="name" placeholder="Your name" required>
+      <input type="email" id="email" placeholder="Your email" required>
+      <textarea id="text" placeholder="Your message" required></textarea>
+      <button class="btn fill" type="submit">Send message</button>
+      <p id="msg" role="status"></p>
+    </form>
+    <div class="links">
+      <a href="https://github.com/aishabdulhamied" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/aishaibrahim02/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:aishaibrahimabdulhamied20080@gmail.com">aishaibrahimabdulhamied20080@gmail.com</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Aisha Ibrahim. Built with HTML, CSS and JavaScript.</footer>
+
+<script>
+var words = ["Computers & Information Student", "Web Development Enthusiast", "Cybersecurity Learner"];
+var w = 0, c = 0, deleting = false;
+var typed = document.getElementById("typed");
+function type() {
+  var word = words[w];
+  typed.textContent = word.substring(0, c);
+  if (!deleting && c < word.length) { c++; setTimeout(type, 90); }
+  else if (!deleting) { deleting = true; setTimeout(type, 1300); }
+  else if (c > 0) { c--; setTimeout(type, 45); }
+  else { deleting = false; w = (w + 1) % words.length; setTimeout(type, 300); }
+}
+type();
+
+var root = document.documentElement;
+try { var saved = localStorage.getItem("theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
+document.getElementById("theme").addEventListener("click", function () {
+  var dark = root.getAttribute("data-theme") === "dark" ||
+    (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+  var next = dark ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  try { localStorage.setItem("theme", next); } catch (e) {}
+});
+
+document.getElementById("form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var n = document.getElementById("name").value;
+  var t = document.getElementById("text").value;
+  var m = document.getElementById("email").value;
+  var body = encodeURIComponent(t + "\n\nFrom: " + n + " (" + m + ")");
+  window.location.href = "mailto:aishaibrahimabdulhamied20080@gmail.com?subject=" + encodeURIComponent("Portfolio message from " + n) + "&body=" + body;
+  document.getElementById("msg").textContent = "Thanks " + n + "! Your email app should open now.";
+});
+</script>
+</body>
+</html>
